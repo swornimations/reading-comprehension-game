@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 6 Reading Comprehension Practice</title>
+  <style>
+    :root {
+      --bg1: #6d28d9;
+      --bg2: #0891b2;
+      --bg3: #f59e0b;
+      --card: rgba(255, 255, 255, 0.93);
+      --text: #172033;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent2: #7c3aed;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --border: rgba(37, 99, 235, 0.18);
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+      --radius-xl: 30px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.32), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.24), transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 52%, var(--bg3));
+      background-attachment: fixed;
+      padding: 26px;
+    }
+
+    .app {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      color: white;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.42);
+      backdrop-filter: blur(10px);
+      font-size: 27px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      opacity: 0.88;
+      font-weight: 650;
+      font-size: 0.95rem;
+    }
+
+    .pill, .sound-toggle {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.18);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 850;
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .sound-toggle {
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .sound-toggle:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.28);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.28s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card,
+    .quiz-shell,
+    .result-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,0.52);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .hero-card {
+      padding: clamp(24px, 4vw, 46px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 0.94;
+      letter-spacing: -0.075em;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      margin: 0 0 20px;
+      max-width: 720px;
+    }
+
+    .skill-list {
+      display: grid;
+      gap: 11px;
+      margin: 24px 0;
+    }
+
+    .skill {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-weight: 760;
+      color: #334155;
+    }
+
+    .skill span {
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: var(--accent);
+      font-weight: 950;
+    }
+
+    .glass-preview {
+      background: linear-gradient(160deg, rgba(37,99,235,0.12), rgba(14,165,233,0.1));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      min-height: 315px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-title {
+      font-weight: 950;
+      color: #1e293b;
+      margin-bottom: 13px;
+      font-size: 1.05rem;
+    }
+
+    .fake-line {
+      height: 12px;
+      border-radius: 99px;
+      background: rgba(37, 99, 235, 0.15);
+      margin: 10px 0;
+    }
+
+    .fake-line.short { width: 70%; }
+    .fake-line.medium { width: 84%; }
+
+    .fake-answer {
+      border-radius: 16px;
+      background: white;
+      border: 1px solid rgba(37,99,235,0.13);
+      padding: 14px;
+      margin-top: 11px;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .submit-btn {
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-weight: 950;
+      font-size: 1rem;
+      transition: transform 0.13s ease, box-shadow 0.13s ease, background 0.13s ease, filter 0.13s ease;
+    }
+
+    .primary-btn,
+    .submit-btn {
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.3);
+    }
+
+    .primary-btn:hover,
+    .submit-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      filter: brightness(1.03);
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.36);
+    }
+
+    .primary-btn:active,
+    .submit-btn:active,
+    .secondary-btn:active,
+    .answer:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .secondary-btn {
+      color: #1e293b;
+      background: #eef2ff;
+      border: 1px solid #dbeafe;
+    }
+
+    .secondary-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-2px);
+    }
+
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      min-height: 740px;
+    }
+
+    .passage-panel {
+      padding: 28px;
+      border-right: 1px solid rgba(15,23,42,0.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.82), rgba(248,250,252,0.92));
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      max-height: calc(100vh - 52px);
+      overflow: auto;
+    }
+
+    .questions-panel {
+      padding: 28px;
+      max-height: calc(100vh - 52px);
+      overflow: auto;
+      scroll-behavior: smooth;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .purpose-tag,
+    .small-tag {
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 950;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+    }
+
+    .purpose-tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .small-tag {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: 8px;
+    }
+
+    .passage-panel h2 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+    }
+
+    .passage {
+      background: white;
+      border: 1px solid rgba(15,23,42,0.08);
+      border-radius: 22px;
+      padding: 20px;
+      line-height: 1.72;
+      color: #334155;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.06);
+    }
+
+    .passage p {
+      margin: 0 0 16px;
+    }
+
+    .passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-card {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 950;
+      color: #334155;
+    }
+
+    .bar {
+      height: 11px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      border-radius: inherit;
+      transition: width 0.2s ease;
+    }
+
+    .question-card {
+      border-radius: 22px;
+      background: white;
+      border: 1px solid rgba(15,23,42,0.08);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 26px rgba(15,23,42,0.055);
+    }
+
+    .question-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      background: #eff6ff;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+    }
+
+    .question-text {
+      font-weight: 900;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      padding-top: 5px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer {
+      width: 100%;
+      text-align: left;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      padding: 14px 15px;
+      color: #334155;
+      font-size: 0.98rem;
+      font-weight: 760;
+      line-height: 1.4;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      transition: border 0.12s ease, transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .answer:hover {
+      transform: translateY(-1px);
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      box-shadow: 0 8px 20px rgba(37,99,235,0.08);
+    }
+
+    .answer.selected {
+      border-color: var(--accent);
+      background: #dbeafe;
+      box-shadow: 0 10px 24px rgba(37,99,235,0.14);
+    }
+
+    .letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--accent);
+      font-weight: 950;
+      border: 1px solid #bfdbfe;
+      font-size: 0.82rem;
+    }
+
+    .footer-actions {
+      position: sticky;
+      bottom: 0;
+      margin-top: 8px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(15,23,42,0.08);
+      backdrop-filter: blur(16px);
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -10px 28px rgba(15,23,42,0.08);
+    }
+
+    .warning {
+      color: #b45309;
+      font-weight: 900;
+      line-height: 1.35;
+      display: none;
+    }
+
+    .warning.show {
+      display: block;
+      animation: shake 0.22s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .result-card {
+      padding: clamp(24px, 4vw, 48px);
+      text-align: center;
+    }
+
+    .score-circle {
+      width: min(260px, 70vw);
+      aspect-ratio: 1;
+      margin: 18px auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, white 55%, transparent 56%),
+        conic-gradient(var(--accent) var(--score-angle), #e2e8f0 0);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(15,23,42,0.08), 0 18px 42px rgba(15,23,42,0.12);
+    }
+
+    .score-number {
+      font-size: clamp(2.3rem, 7vw, 4.7rem);
+      font-weight: 1000;
+      letter-spacing: -0.08em;
+      color: #172033;
+    }
+
+    .result-card h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1;
+      margin: 0 0 9px;
+      letter-spacing: -0.075em;
+    }
+
+    .result-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 auto 14px;
+      max-width: 720px;
+      font-size: 1.05rem;
+    }
+
+    .review-box {
+      text-align: left;
+      margin: 28px auto;
+      max-width: 880px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-item {
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .review-item.correct {
+      border-color: rgba(22,163,74,0.25);
+      background: #f0fdf4;
+    }
+
+    .review-item.wrong {
+      border-color: rgba(220,38,38,0.24);
+      background: #fef2f2;
+    }
+
+    .review-title {
+      font-weight: 950;
+      color: #1e293b;
+    }
+
+    .review-detail {
+      color: #475569;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .passage-panel {
+        position: relative;
+        top: auto;
+        max-height: none;
+        border-right: 0;
+        border-bottom: 1px solid rgba(15,23,42,0.08);
+      }
+
+      .questions-panel {
+        max-height: none;
+      }
+
+      .footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">📚</div>
+        <div>
+          <h1>Reading Comprehension Practice</h1>
+          <p class="subtitle">Grade 6 Alberta PAT-style practice</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="sound-toggle" id="soundToggle">🔊 Sound On</button>
+        <div class="pill" id="roundPill">Passage 1</div>
+      </div>
+    </header>
+
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <h2>Practice reading like a test pro.</h2>
+            <p>
+              Read a generated passage, answer 20 multiple-choice questions, and get instant scoring.
+              The passages rotate between writing meant to persuade, inform, and entertain.
+            </p>
+
+            <div class="skill-list">
+              <div class="skill"><span>✓</span><div>Main idea, supporting details, vocabulary, inference, tone, purpose, and evidence questions.</div></div>
+              <div class="skill"><span>✓</span><div>You must answer every question before submitting, just like a structured online form.</div></div>
+              <div class="skill"><span>✓</span><div>Hover and click feedback sounds make the practice feel more polished and game-like.</div></div>
+            </div>
+
+            <button class="primary-btn" id="startBtn">Start Practice</button>
+          </div>
+
+          <div class="glass-preview">
+            <div>
+              <div class="mini-title">Example Passage Card</div>
+              <div class="fake-line"></div>
+              <div class="fake-line medium"></div>
+              <div class="fake-line short"></div>
+              <div class="fake-line"></div>
+            </div>
+            <div>
+              <div class="mini-title">Multiple Choice</div>
+              <div class="fake-answer">A. Find the main idea</div>
+              <div class="fake-answer">B. Choose the best evidence</div>
+              <div class="fake-answer">C. Make an inference</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="quiz-shell">
+        <aside class="passage-panel">
+          <div class="tag-row">
+            <span class="purpose-tag" id="purposeTag">Purpose</span>
+            <span class="small-tag" id="topicTag">Topic</span>
+          </div>
+          <h2 id="passageTitle"></h2>
+          <article class="passage" id="passageText"></article>
+
+          <div class="progress-card">
+            <div class="progress-top">
+              <span>Answered</span>
+              <span id="answeredCount">0 / 20</span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="answerProgress"></div></div>
+          </div>
+        </aside>
+
+        <section class="questions-panel">
+          <div id="questionsContainer"></div>
+
+          <div class="footer-actions">
+            <div class="warning" id="submitWarning">Please answer every question before submitting.</div>
+            <button class="submit-btn" id="submitBtn">Submit Answers</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <h2 id="resultTitle">Great work!</h2>
+        <p id="resultMessage"></p>
+
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-number" id="scoreNumber">0/20</div>
+        </div>
+
+        <div class="review-box" id="reviewBox"></div>
+
+        <div class="actions-row">
+          <button class="primary-btn" id="nextBtn">Next Passage</button>
+          <button class="secondary-btn" id="retryBtn">Try This Passage Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let audioContext = null;
+    let soundEnabled = true;
+    let lastHoverTime = 0;
+
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+
+    function playTone(type) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "hover") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.045);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      if (type === "click") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(430, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.075);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      if (type === "success") {
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const noteOsc = ctx.createOscillator();
+          const noteGain = ctx.createGain();
+          noteOsc.type = "sine";
+          noteOsc.frequency.setValueAtTime(freq, now + i * 0.075);
+          noteGain.gain.setValueAtTime(0.0001, now + i * 0.075);
+          noteGain.gain.exponentialRampToValueAtTime(0.075, now + i * 0.075 + 0.01);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.15);
+          noteOsc.connect(noteGain);
+          noteGain.connect(ctx.destination);
+          noteOsc.start(now + i * 0.075);
+          noteOsc.stop(now + i * 0.075 + 0.17);
+        });
+        osc.disconnect();
+        gain.disconnect();
+      }
+
+      if (type === "warning") {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.setValueAtTime(150, now + 0.08);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+    }
+
+    function attachSoundEvents() {
+      document.querySelectorAll("button").forEach(button => {
+        if (button.dataset.soundReady === "true") return;
+        button.dataset.soundReady = "true";
+
+        button.addEventListener("mouseenter", () => {
+          const now = Date.now();
+          if (now - lastHoverTime > 55) {
+            playTone("hover");
+            lastHoverTime = now;
+          }
+        });
+
+        button.addEventListener("click", () => {
+          playTone("click");
+        });
+      });
+    }
+
+    const passageSeeds = [
+      {
+        purpose: "Inform",
+        topic: "urban gardens",
+        title: "The Garden Beside the Sidewalk",
+        subject: "urban gardens",
+        setting: "a busy neighbourhood",
+        claim: "small gardens can make a city healthier and more welcoming",
+        tone: "thoughtful and helpful",
+        mainIdea: "Urban gardens can improve communities by providing food, teaching responsibility, and creating calmer shared spaces.",
+        keyDetail1: "students measured sunlight before choosing where to plant vegetables",
+        keyDetail2: "neighbours shared watering jobs during hot weeks",
+        keyDetail3: "the garden attracted bees, butterflies, and people who had never spoken before",
+        vocabWord: "cultivate",
+        vocabMeaning: "to grow or care for something",
+        character: "Maya",
+        problem: "the empty lot looked dusty and unused",
+        resolution: "the class turned the lot into a garden with help from neighbours"
+      },
+      {
+        purpose: "Persuade",
+        topic: "school clubs",
+        title: "Why Every Student Should Try One Club",
+        subject: "school clubs",
+        setting: "a middle school",
+        claim: "joining one club can help students feel connected and discover strengths",
+        tone: "encouraging and persuasive",
+        mainIdea: "Students should try at least one school club because clubs build confidence, friendship, and new skills.",
+        keyDetail1: "clubs let students practise skills that may not appear in regular classes",
+        keyDetail2: "new students can meet people with similar interests",
+        keyDetail3: "even a short weekly meeting can make school feel more welcoming",
+        vocabWord: "participate",
+        vocabMeaning: "to take part in an activity",
+        character: "Ethan",
+        problem: "some students think clubs are only for experts",
+        resolution: "the writer explains that beginners are exactly who clubs are for"
+      },
+      {
+        purpose: "Entertain",
+        topic: "a mysterious library map",
+        title: "The Map in the Dictionary",
+        subject: "a hidden map",
+        setting: "the quiet school library after lunch",
+        claim: "curiosity can turn an ordinary day into an adventure",
+        tone: "curious and playful",
+        mainIdea: "A student discovers a hidden map and learns that paying attention can reveal surprises in familiar places.",
+        keyDetail1: "a folded paper slipped out of an old dictionary",
+        keyDetail2: "the map showed a star near the biography shelf",
+        keyDetail3: "the discovery led to a box of student poems from years ago",
+        vocabWord: "peculiar",
+        vocabMeaning: "strange or unusual",
+        character: "Nora",
+        problem: "Nora needed one boring definition but found a mystery instead",
+        resolution: "she found the hidden box and shared the poems with her class"
+      },
+      {
+        purpose: "Inform",
+        topic: "animal migration",
+        title: "The Long Journey North",
+        subject: "animal migration",
+        setting: "wetlands, rivers, and open skies",
+        claim: "migration helps animals survive seasonal changes",
+        tone: "clear and informative",
+        mainIdea: "Many animals migrate to find food, safe nesting areas, or warmer weather when seasons change.",
+        keyDetail1: "birds follow routes that may include rivers and coastlines",
+        keyDetail2: "some animals travel in groups for protection",
+        keyDetail3: "migration can be dangerous because of storms and habitat loss",
+        vocabWord: "navigate",
+        vocabMeaning: "to find the way from one place to another",
+        character: "a flock of geese",
+        problem: "winter makes food harder to find",
+        resolution: "the flock travels to a place with better food and safer nesting areas"
+      },
+      {
+        purpose: "Persuade",
+        topic: "daily reading",
+        title: "Ten Minutes Can Change a Reader",
+        subject: "daily reading",
+        setting: "home and school",
+        claim: "reading a little every day is worth the time",
+        tone: "friendly and convincing",
+        mainIdea: "Reading for ten minutes each day can strengthen vocabulary, focus, and imagination.",
+        keyDetail1: "short reading sessions are easier to keep than huge goals",
+        keyDetail2: "regular reading introduces new words naturally",
+        keyDetail3: "students can choose books, articles, comics, or stories that interest them",
+        vocabWord: "consistent",
+        vocabMeaning: "happening regularly over time",
+        character: "Ari",
+        problem: "many students feel they do not have enough time to read",
+        resolution: "the writer suggests starting with ten minutes a day"
+      },
+      {
+        purpose: "Entertain",
+        topic: "a robot helper",
+        title: "The Robot That Took Instructions Too Literally",
+        subject: "a classroom robot",
+        setting: "a science classroom",
+        claim: "mistakes can be funny and useful",
+        tone: "humorous and lighthearted",
+        mainIdea: "A classroom robot causes confusion by taking directions literally, but the class learns to communicate more clearly.",
+        keyDetail1: "the robot stacked notebooks into a tower because it was told to organize them",
+        keyDetail2: "it watered a plastic plant after hearing the phrase care for the plants",
+        keyDetail3: "the students rewrote their commands with clearer details",
+        vocabWord: "literal",
+        vocabMeaning: "following the exact meaning of words",
+        character: "Bolt",
+        problem: "Bolt misunderstood almost every instruction",
+        resolution: "the students learned to give precise directions"
+      }
+    ];
+
+    const themes = [
+      "Teamwork can solve problems.",
+      "Curiosity can lead to discoveries.",
+      "Small habits can create improvement.",
+      "Clear communication matters.",
+      "Communities grow stronger when people help each other."
+    ];
+
+    let currentPassage = null;
+    let currentQuestions = [];
+    let selectedAnswers = {};
+    let passageNumber = 1;
+    let latestScore = 0;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const roundPill = document.getElementById("roundPill");
+
+    const purposeTag = document.getElementById("purposeTag");
+    const topicTag = document.getElementById("topicTag");
+    const passageTitle = document.getElementById("passageTitle");
+    const passageText = document.getElementById("passageText");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const answeredCount = document.getElementById("answeredCount");
+    const answerProgress = document.getElementById("answerProgress");
+    const submitWarning = document.getElementById("submitWarning");
+
+    const resultTitle = document.getElementById("resultTitle");
+    const resultMessage = document.getElementById("resultMessage");
+    const scoreCircle = document.getElementById("scoreCircle");
+    const scoreNumber = document.getElementById("scoreNumber");
+    const reviewBox = document.getElementById("reviewBox");
+
+    document.getElementById("startBtn").addEventListener("click", startNewPassage);
+    document.getElementById("submitBtn").addEventListener("click", submitQuiz);
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      passageNumber++;
+      startNewPassage();
+    });
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      selectedAnswers = {};
+      showScreen("quiz");
+      renderQuiz();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggle").textContent = soundEnabled ? "🔊 Sound On" : "🔇 Sound Off";
+      if (soundEnabled) playTone("success");
+    });
+
+    function showScreen(name) {
+      startScreen.classList.toggle("active", name === "start");
+      quizScreen.classList.toggle("active", name === "quiz");
+      resultScreen.classList.toggle("active", name === "result");
+      setTimeout(attachSoundEvents, 0);
+    }
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function chooseSeed() {
+      return JSON.parse(JSON.stringify(randomItem(passageSeeds)));
+    }
+
+    function generatePassage(seed) {
+      const transitionA = randomItem(["At first", "In the beginning", "Before long", "On the first day"]);
+      const transitionB = randomItem(["As the work continued", "Soon", "After that", "By the end of the week"]);
+      const transitionC = randomItem(["Most importantly", "The clearest lesson was", "In the end", "By the final day"]);
+
+      if (seed.purpose === "Inform") {
+        return [
+          `${seed.title} is about ${seed.subject}, a topic that shows how ordinary choices can affect people and places. In ${seed.setting}, people sometimes notice a problem only after they slow down and look carefully. In this passage, ${seed.character} helps readers understand that ${seed.claim}.`,
+          `${transitionA}, ${seed.problem}. Instead of ignoring the problem, people studied what was needed. One important detail is that ${seed.keyDetail1}. This helped them make a plan based on evidence rather than guessing.`,
+          `${transitionB}, ${seed.keyDetail2}. This detail matters because it shows that the solution depended on more than one person. The word "${seed.vocabWord}" means ${seed.vocabMeaning}, and it connects to the way people carefully worked toward a result.`,
+          `Another important point is that ${seed.keyDetail3}. This shows that one change can have several effects. Some effects are practical, while others make a place feel more connected and alive.`,
+          `${transitionC}, ${seed.resolution}. The passage mainly explains that ${seed.mainIdea} The information is organized with examples so readers can understand why the topic matters.`
+        ];
+      }
+
+      if (seed.purpose === "Persuade") {
+        return [
+          `Some students may think ${seed.subject} is not important, but that idea deserves a second look. In ${seed.setting}, it is easy to focus only on assignments and forget that school can also be a place to grow. The writer believes that ${seed.claim}.`,
+          `${transitionA}, ${seed.problem}. However, that opinion leaves out many students who are just beginning. One strong reason is that ${seed.keyDetail1}. This means students can learn by trying, not by already being perfect.`,
+          `${transitionB}, ${seed.keyDetail2}. This matters because feeling included can change how a student sees the whole school day. The word "${seed.vocabWord}" means ${seed.vocabMeaning}, and the writer wants students to do exactly that.`,
+          `A final reason is that ${seed.keyDetail3}. This evidence supports the writer's claim because it shows that even a small action can have a real effect. The tone stays ${seed.tone} rather than forceful.`,
+          `${transitionC}, ${seed.resolution}. The passage's main message is that ${seed.mainIdea} The writer uses reasons and examples to convince readers to agree.`
+        ];
+      }
+
+      return [
+        `${seed.character} did not expect anything unusual in ${seed.setting}. The day seemed ordinary until something small changed everything. This story about ${seed.subject} shows that ${seed.claim}.`,
+        `${transitionA}, ${seed.problem}. Then ${seed.keyDetail1}. That moment made the situation feel mysterious because it was not what the character expected.`,
+        `${transitionB}, ${seed.keyDetail2}. The word "${seed.vocabWord}" means ${seed.vocabMeaning}, which fits the strange clue perfectly. Instead of walking away, ${seed.character} became more curious.`,
+        `The surprise grew when ${seed.keyDetail3}. This detail helps build interest because the discovery connects the present with people from the past. The passage is mostly meant to entertain, but it still teaches a small lesson.`,
+        `${transitionC}, ${seed.resolution}. The main idea is that ${seed.mainIdea} The story uses a ${seed.tone} tone to keep readers interested.`
+      ];
+    }
+
+    function makeQuestion(text, correct, wrongs, skill, explanation) {
+      const options = shuffle([correct, ...wrongs]).slice(0, 4);
+      return { text, options, correct, skill, explanation };
+    }
+
+    function generateQuestions(seed) {
+      const correctPurpose = {
+        Inform: "to give facts and explanations about the topic",
+        Persuade: "to convince readers to agree with an opinion",
+        Entertain: "to tell an interesting or enjoyable story"
+      }[seed.purpose];
+
+      const wrongPurposes = [
+        "to list only random facts without a main point",
+        "to describe a recipe step by step",
+        "to compare two unrelated historical events",
+        "to give instructions for building a machine"
+      ];
+
+      const questions = [
+        makeQuestion("What is the main idea of the passage?", seed.mainIdea, [`${seed.subject} is too difficult for most students to understand.`, `The passage is mostly about a character who refuses to solve a problem.`, `The passage explains why the setting is more important than the people.`], "Main idea", "The main idea is the big message that most details support."),
+        makeQuestion("What is the author's main purpose?", correctPurpose, wrongPurposes, "Author's purpose", `The passage is written mainly to ${seed.purpose.toLowerCase()}.`),
+        makeQuestion(`Which detail best supports the idea that ${seed.claim}?`, seed.keyDetail2, ["the title uses more than one word", "the passage has five paragraphs", "the character's name appears near the beginning"], "Supporting detail", "A supporting detail should connect directly to the passage's main point."),
+        makeQuestion(`What does the word "${seed.vocabWord}" mean as used in the passage?`, seed.vocabMeaning, ["to avoid a task completely", "to make something confusing on purpose", "to move quickly without thinking"], "Vocabulary", "Use context clues around the word to understand its meaning."),
+        makeQuestion("Which sentence best describes the tone of the passage?", `The tone is ${seed.tone}.`, ["The tone is furious and insulting.", "The tone is sleepy and careless.", "The tone is gloomy and hopeless."], "Tone", "Tone is the author's attitude or feeling in the writing."),
+        makeQuestion("What problem appears in the passage?", seed.problem, ["Nobody is able to read the title.", "The passage has no setting.", "The characters forget what season it is."], "Problem", "The problem is the situation that needs attention or creates conflict."),
+        makeQuestion("How is the problem mostly resolved?", seed.resolution, ["The problem is ignored until it disappears.", "The characters decide never to speak about it again.", "The setting changes with no action from anyone."], "Resolution", "The resolution explains how the problem is handled."),
+        makeQuestion("Which detail happens or is explained first in the passage?", seed.problem, [seed.resolution, seed.keyDetail3, "the final lesson is explained"], "Sequence", "Look for the order of events and ideas from beginning to end."),
+        makeQuestion("Which detail comes later in the passage?", seed.keyDetail3, [seed.problem, "the passage title is introduced", "the topic is first named"], "Sequence", "Later details usually build on earlier information."),
+        makeQuestion("What can the reader infer from the passage?", `${seed.character} or the people involved learned something useful from the experience.`, ["The topic has no connection to real life.", "The author thinks questions are never helpful.", "The passage says every problem has the exact same solution."], "Inference", "An inference is a smart conclusion based on evidence."),
+        makeQuestion("Which answer is the best summary of the passage?", `${seed.problem}, people respond with action, and the passage shows that ${seed.claim}.`, [`The passage gives a list of names but no lesson or important details.`, `The passage is only about the weather and never connects to a larger idea.`, `The passage explains that nothing changes from beginning to end.`], "Summary", "A strong summary includes the central problem, important action, and main message."),
+        makeQuestion("Which detail is least important to the main idea?", "the passage has a title", [seed.keyDetail1, seed.keyDetail2, seed.keyDetail3], "Relevant detail", "Important details support the main idea. A title may help, but it is not evidence by itself."),
+        makeQuestion(`Why does the author include the detail that ${seed.keyDetail1}?`, "to give evidence that supports the central idea", ["to confuse readers with unrelated information", "to prove that the title is too long", "to show that the passage has no purpose"], "Evidence", "Authors include details to support or develop their ideas."),
+        makeQuestion("What is one likely lesson from the passage?", randomItem(themes), ["It is always better to ignore new information.", "People should avoid trying unfamiliar things.", "A setting is never important in a passage."], "Theme / lesson", "A lesson is a message readers can take from the passage."),
+        makeQuestion("Which question would best help a reader understand the passage more deeply?", `How does ${seed.keyDetail2} support the main idea?`, ["How many letters are in the title?", "What colour is the webpage background?", "Can the passage be made shorter by removing all examples?"], "Questioning", "Strong reader questions focus on meaning, evidence, and connections."),
+        makeQuestion("Which statement is an opinion connected to the passage?", `${seed.subject} is worth learning about because it can affect people in meaningful ways.`, [`The passage includes the word "${seed.vocabWord}".`, `The passage has five paragraphs.`, `The passage mentions ${seed.character}.`], "Fact vs opinion", "An opinion is a belief or judgment, not something directly proven as a fact."),
+        makeQuestion("Which statement is a fact from the passage?", seed.keyDetail1, [`${seed.subject} is the best topic in every school.`, "Every reader will agree with the author.", "This is the most exciting passage ever written."], "Fact vs opinion", "A fact from the passage is a detail that is directly stated."),
+        makeQuestion("Which text structure does the passage use most?", seed.purpose === "Entertain" ? "a story structure with a problem and resolution" : "an explanation supported by examples", ["a dictionary with alphabetized definitions only", "a recipe with ingredients and cooking steps", "a poem with rhyming lines in every sentence"], "Text structure", "Text structure is the way information or events are organized."),
+        makeQuestion("What should a reader do when answering questions about this passage?", "look back at the passage and choose the answer with the strongest evidence", ["guess without rereading anything", "choose the longest answer every time", "ignore words that seem important"], "Test strategy", "Good readers use evidence, not just memory."),
+        makeQuestion("Which choice best explains why the final paragraph matters?", "It brings the passage back to the main idea and explains the lesson or message.", ["It removes all of the earlier details.", "It changes the topic to something unrelated.", "It tells the reader that the title was wrong."], "Conclusion", "A conclusion often restates or completes the central idea.")
+      ];
+
+      return questions.map((q, index) => ({ ...q, id: index }));
+    }
+
+    function startNewPassage() {
+      currentPassage = chooseSeed();
+      currentPassage.paragraphs = generatePassage(currentPassage);
+      currentQuestions = generateQuestions(currentPassage);
+      selectedAnswers = {};
+      roundPill.textContent = `Passage ${passageNumber}`;
+      renderQuiz();
+      showScreen("quiz");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      purposeTag.textContent = currentPassage.purpose;
+      topicTag.textContent = currentPassage.topic;
+      passageTitle.textContent = currentPassage.title;
+      passageText.innerHTML = currentPassage.paragraphs.map(p => `<p>${p}</p>`).join("");
+
+      questionsContainer.innerHTML = currentQuestions.map((q, qIndex) => {
+        const options = q.options.map((option, oIndex) => {
+          const isSelected = selectedAnswers[q.id] === option ? "selected" : "";
+          return `
+            <button class="answer ${isSelected}" data-q="${q.id}" data-option="${escapeHTML(option)}">
+              <span class="letter">${String.fromCharCode(65 + oIndex)}</span>
+              <span>${option}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="question-card" id="question-${q.id}">
+            <div class="question-head">
+              <div class="q-num">${qIndex + 1}</div>
+              <div>
+                <div class="small-tag">${q.skill}</div>
+                <div class="question-text">${q.text}</div>
+              </div>
+            </div>
+            <div class="answers">${options}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".answer").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.q);
+          const option = btn.dataset.option;
+          selectedAnswers[qId] = option;
+
+          const card = document.getElementById(`question-${qId}`);
+          card.querySelectorAll(".answer").forEach(answer => answer.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          submitWarning.classList.remove("show");
+          updateProgress();
+        });
+      });
+
+      attachSoundEvents();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function updateProgress() {
+      const answered = Object.keys(selectedAnswers).length;
+      answeredCount.textContent = `${answered} / ${currentQuestions.length}`;
+      answerProgress.style.width = `${(answered / currentQuestions.length) * 100}%`;
+    }
+
+    function submitQuiz() {
+      if (Object.keys(selectedAnswers).length < currentQuestions.length) {
+        playTone("warning");
+        submitWarning.classList.add("show");
+
+        const unanswered = currentQuestions.find(q => selectedAnswers[q.id] === undefined);
+        if (unanswered) {
+          document.getElementById(`question-${unanswered.id}`).scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }
+        return;
+      }
+
+      latestScore = currentQuestions.reduce((score, q) => {
+        return score + (selectedAnswers[q.id] === q.correct ? 1 : 0);
+      }, 0);
+
+      playTone("success");
+      showResults();
+    }
+
+    function showResults() {
+      const total = currentQuestions.length;
+      const percent = Math.round((latestScore / total) * 100);
+      const angle = `${percent * 3.6}deg`;
+
+      scoreNumber.textContent = `${latestScore}/${total}`;
+      scoreCircle.style.setProperty("--score-angle", angle);
+
+      if (percent >= 85) {
+        resultTitle.textContent = "Excellent reading!";
+        resultMessage.textContent = `You scored ${percent}%. You showed strong understanding of the passage, details, and author's purpose.`;
+      } else if (percent >= 70) {
+        resultTitle.textContent = "Good work!";
+        resultMessage.textContent = `You scored ${percent}%. Keep practising inference, evidence, and vocabulary questions.`;
+      } else {
+        resultTitle.textContent = "Keep practising!";
+        resultMessage.textContent = `You scored ${percent}%. Try rereading the passage slowly and using evidence for each answer.`;
+      }
+
+      reviewBox.innerHTML = currentQuestions.map((q, index) => {
+        const userAnswer = selectedAnswers[q.id];
+        const correct = userAnswer === q.correct;
+        return `
+          <div class="review-item ${correct ? "correct" : "wrong"}">
+            <div class="review-title">${correct ? "✅" : "❌"} Question ${index + 1}: ${q.skill}</div>
+            <div class="review-detail"><strong>Your answer:</strong> ${userAnswer}</div>
+            ${correct ? "" : `<div class="review-detail"><strong>Correct answer:</strong> ${q.correct}</div>`}
+            <div class="review-detail"><strong>Why:</strong> ${q.explanation}</div>
+          </div>
+        `;
+      }).join("");
+
+      showScreen("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    attachSoundEvents();
+  </script>
+</body>
+</html>
